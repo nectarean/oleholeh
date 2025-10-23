@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Film Sedang Tayang</title>
+  <link rel="stylesheet" href="style2.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">🎬 MovieNow</div>
+    <nav>
+      <ul>
+        <li><a href="#">Beranda</a></li>
+        <li><a href="#">Film</a></li>
+        <li><a href="#">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Film Sedang Tayang</h1>
+    <div class="film-grid">
+      <div class="film-card">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/32/Superman_%282025_film%29_poster.jpg/250px-Superman_%282025_film%29_poster.jpg" alt="Poster Film 1" />
+        <h2>Superman</h2>
+        <button onclick="bukaPopup('Superman')">Pesan Tiket</button>
+      </div>
+
+      <div class="film-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPaUGJwHNnDgxxrB763PvzFO8dVpAXEk9Dvg&s" alt="Poster Film 2" />
+        <h2>Fantastic Four: First Steps</h2>
+        <button onclick="bukaPopup('Fantastic Four: First Steps')">Pesan Tiket</button>
+      </div>
+
+      <div class="film-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSafalx_eWYqtyL60gkiDE61XXeEmyeuRBf8g&s" alt="Poster Film 3" />
+        <h2>Mission Impossible: The Final Reckoning</h2>
+        <button onclick="bukaPopup('Mission Impossible: The Final Reckoning')">Pesan Tiket</button>
+      </div>
+      </div>
+    </div>
+  <!-- Popup Pesan Tiket -->
+  <div class="popup" id="popupTiket">
+    <div class="popup-content">
+      <span class="close-btn" onclick="tutupPopup()">&times;</span>
+      <h3 id="judulFilm"></h3>
+      <label for="jam">Pilih Jam Tayang:</label>
+      <select id="jam">
+        <option>10:00</option>
+        <option>13:00</option>
+        <option>16:00</option>
+        <option>19:00</option>
+      </select>
+
+      <label for="jumlah">Jumlah Tiket:</label>
+      <input type="number" id="jumlah" min="1" max="10" value="1">
+
+      <button onclick="konfirmasiPesanan()">Konfirmasi Pesanan</button>
+    </div>
+  </div>
+
+  <script>
+    function bukaPopup(judul) {
+      document.getElementById("popupTiket").style.display = "flex";
+      document.getElementById("judulFilm").textContent = "Pesan Tiket: " + judul;
+    }
+
+    function tutupPopup() {
+      document.getElementById("popupTiket").style.display = "none";
+    }
+
+    function konfirmasiPesanan() {
+      const film = document.getElementById("judulFilm").textContent.replace("Pesan Tiket: ", "");
+      const jam = document.getElementById("jam").value;
+      const jumlah = document.getElementById("jumlah").value;
+      alert(`Berhasil memesan ${jumlah} tiket untuk film "${film}" pada jam ${jam}.`);
+      tutupPopup();
+    }
+  </script>
+</body>
+</html>
